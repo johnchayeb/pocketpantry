@@ -1,17 +1,9 @@
-# pocketpantry
+# PocketPantry
 
-A new Flutter project.
+**Name:** John Chayeb
+**Student ID:** 202400056
 
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## My personal rules
+- A. Soon threshold: last digit is 6 → 3 days
+- B. Sort order: second-to-last digit is 5 (odd) → by name (A–Z; same name → fewest days left first)
+- C. Extra field: digits sum to 19, 19 ÷ 3 = 6 remainder 1 → Storage location (Fridge, Freezer, Pantry)
