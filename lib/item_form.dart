@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'barcode_service.dart';
 import 'logic.dart';
 import 'ui_helpers.dart';
 
@@ -13,8 +14,11 @@ class ItemFormScreen extends StatefulWidget {
 class _ItemFormScreenState extends State<ItemFormScreen> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _name;
+  final _barcode = TextEditingController();
   DateTime? _expiry;
   StorageLocation? _location;
+  bool _lookingUp = false;
+  String? _lookupError;
 
   bool get _isEdit => widget.existing != null;
 
@@ -29,7 +33,33 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
   @override
   void dispose() {
     _name.dispose();
+    _barcode.dispose();
     super.dispose();
+  }
+
+  Future<void> _lookup() async {
+    final code = _barcode.text.trim();
+    if (code.isEmpty) {
+      setState(() => _lookupError = 'Enter a barcode first');
+      return;
+    }
+    setState(() {
+      _lookingUp = true;
+      _lookupError = null;
+    });
+    final result = await lookupBarcode(code);
+    if (!mounted) return;
+    setState(() {
+      _lookingUp = false;
+      switch (result.status) {
+        case LookupStatus.found:
+          _name.text = result.name!;
+        case LookupStatus.notFound:
+          _lookupError = 'Product not found';
+        case LookupStatus.noConnection:
+          _lookupError = 'No connection, try again';
+      }
+    });
   }
 
   void _save() {
@@ -57,6 +87,37 @@ class _ItemFormScreenState extends State<ItemFormScreen> {
           key: _formKey,
           child: Column(
             children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _barcode,
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                        labelText: 'Barcode (optional)',
+                        border: const OutlineInputBorder(),
+                        errorText: _lookupError,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: FilledButton(
+                      onPressed: _lookingUp ? null : _lookup,
+                      child: _lookingUp
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Text('Look up'),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
               TextFormField(
                 controller: _name,
                 decoration: const InputDecoration(
