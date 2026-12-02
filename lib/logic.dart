@@ -56,3 +56,23 @@ List<PantryItem> sortItems(List<PantryItem> items, DateTime today) {
   });
   return list;
 }
+String statusLabel(Status s) => switch (s) {
+      Status.expired => 'Expired',
+      Status.soon => 'Soon',
+      Status.ok => 'OK',
+    };
+
+String locationLabel(StorageLocation l) => switch (l) {
+      StorageLocation.fridge => 'Fridge',
+      StorageLocation.freezer => 'Freezer',
+      StorageLocation.pantry => 'Pantry',
+    };
+
+/// "in 3 days", "today", "2 days ago"
+String daysText(int days) {
+  if (days == 0) return 'today';
+  if (days == 1) return 'in 1 day';
+  if (days > 1) return 'in $days days';
+  if (days == -1) return '1 day ago';
+  return '${-days} days ago';
+}
