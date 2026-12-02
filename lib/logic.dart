@@ -1,6 +1,7 @@
 const int soonThreshold = 3;
 
 enum Status { expired, soon, ok }
+
 enum StorageLocation { fridge, freezer, pantry }
 
 class PantryItem {
@@ -8,12 +9,27 @@ class PantryItem {
   final String name;
   final DateTime expiry;
   final StorageLocation location;
+
   const PantryItem({
     required this.id,
     required this.name,
     required this.expiry,
     required this.location,
   });
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'name': name,
+        'expiry': expiry.toIso8601String(),
+        'location': location.name,
+      };
+
+  factory PantryItem.fromJson(Map<String, dynamic> json) => PantryItem(
+        id: json['id'] as String,
+        name: json['name'] as String,
+        expiry: DateTime.parse(json['expiry'] as String),
+        location: StorageLocation.values.byName(json['location'] as String),
+      );
 }
 
 /// Calendar days between today and expiry (time of day ignored).
